@@ -79,7 +79,7 @@
               .gallery-card img{ width:100%; height:180px; object-fit:cover; }
             </style>
 
-            <div class="row mt-4">
+            <div class="row mt-4 mb-3">
                 <div class="col-6 col-md-3">
                     <div class="card gallery-card h-100">
                         <img src="https://assets.pikiran-rakyat.com/crop/0x0:0x0/720x0/webp/photo/2025/07/06/3250589295.jpg" class="card-img-top" alt="Galeri 1">
@@ -100,6 +100,10 @@
                         <img src="https://newstasikmalaya.com/storage/kapolsek-cibeureum-berikan-penyuluhan.jpg" class="card-img-top" alt="Galeri 4">
                     </div>
                 </div>
+            </div>
+    <div class="d-flex justify-content-center mt-3 mb-5">
+        <a href="galeri.php" class="btn btn-primary btn-lg">Lihat Lebih Banyak</a>
+    </div>
         <hr>
 
 
@@ -159,55 +163,42 @@
                 </div>
             </div>
         </div>
-        <hr>
+    </div>
+    <hr>
 
                 <?php
-            $guru = 100;
-            $tu = 10;
-            $siswa = 1500;
-            $rombel = 35;
-        ?>
+function tampilkanStatistik($data) {
+    echo '<div class="container mt-5">';
+    echo '<h3 class="text-center mb-4">STATISTIK</h3>';
+    echo '<div class="row g-3">';
 
-        <div class="container mt-5">
-            <h3 class="text-center mb-4">STATISTIK</h3>
-            <div class="row g-3">
-                <div class="col-6 col-md-3">
-                    <div class="card text-center shadow-sm">
-                        <div class="card-body">
-                            <div class="display-6 fw-bold"><?php echo number_format($guru); ?></div>
-                            <div class="small text-muted">Guru</div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-6 col-md-3">
-                    <div class="card text-center shadow-sm">
-                        <div class="card-body">
-                            <div class="display-6 fw-bold"><?php echo number_format($tu); ?></div>
-                            <div class="small text-muted">Tenaga Kependidikan (TU)</div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-6 col-md-3">
-                    <div class="card text-center shadow-sm">
-                        <div class="card-body">
-                            <div class="display-6 fw-bold"><?php echo number_format($siswa); ?></div>
-                            <div class="small text-muted">Siswa</div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-6 col-md-3">
-                    <div class="card text-center shadow-sm">
-                        <div class="card-body">
-                            <div class="display-6 fw-bold"><?php echo number_format($rombel); ?></div>
-                            <div class="small text-muted">Rombel</div>
-                        </div>
-                    </div>
+    foreach ($data as $item) {
+        echo '
+        <div class="col-6 col-md-3">
+            <div class="card text-center shadow-sm">
+                <div class="card-body">
+                    <div class="display-6 fw-bold">' . number_format($item["jumlah"]) . '</div>
+                    <div class="small text-muted">' . htmlspecialchars($item["label"]) . '</div>
                 </div>
             </div>
-        </div>
+        </div>';
+    }
+
+    echo '</div></div>';
+}
+
+// Data statistik
+$dataStatistik = [
+    ["label" => "Guru", "jumlah" => 100],
+    ["label" => "Tenaga Kependidikan (TU)", "jumlah" => 10],
+    ["label" => "Siswa", "jumlah" => 1500],
+    ["label" => "Rombel", "jumlah" => 35]
+];
+
+// Panggil fungsi
+tampilkanStatistik($dataStatistik);
+?>
+
 </div>
 </div>
     <?php include 'component/footer.php'; ?>
